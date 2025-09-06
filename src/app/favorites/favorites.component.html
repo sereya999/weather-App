@@ -1,0 +1,47 @@
+
+<div class="favorites-container">
+  <mat-toolbar color="primary" class="favorites-toolbar">
+    <button mat-icon-button routerLink="/" aria-label="Retour">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <span class="toolbar-title">Mes villes favorites</span>
+    <span class="spacer"></span>
+    <span class="counter">{{ favorites.length }} favori(s)</span>
+  </mat-toolbar>
+
+  <div class="favorites-content">
+    @if (favorites.length) {
+      <mat-card class="favorites-card">
+        <mat-list class="favorites-list">
+          @for (city of favorites; track city) {
+            <mat-list-item class="favorite-item">
+              <div class="city-info" (click)="search(city)">
+                <mat-icon class="city-icon">location_on</mat-icon>
+                <span class="city-name">{{ city }}</span>
+              </div>
+              <button mat-icon-button 
+                      (click)="removeFavorite(city)"
+                      matTooltip="Supprimer des favoris"
+                      aria-label="Supprimer">
+                <mat-icon class="delete-icon">delete</mat-icon>
+              </button>
+            </mat-list-item>
+          }
+        </mat-list>
+      </mat-card>
+    } @else {
+      <div class="empty-state">
+        <mat-icon class="empty-icon">star_outline</mat-icon>
+        <h3>Aucune ville favorite</h3>
+        <p>Ajoutez des villes en cliquant sur l'icône étoile</p>
+        <button mat-raised-button 
+                color="primary" 
+                routerLink="/"
+                class="back-button">
+          <mat-icon>search</mat-icon>
+          Rechercher des villes
+        </button>
+      </div>
+    }
+  </div>
+</div>

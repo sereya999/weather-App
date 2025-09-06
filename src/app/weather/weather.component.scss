@@ -1,0 +1,132 @@
+
+mat-toolbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 64px;
+  background-color: #3f51b5; // Couleur primaire
+  color: white; // Couleur du texte
+}
+.container {
+  padding: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.search-card {
+  margin-bottom: 24px;
+  
+  .search-container {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    
+    .search-input {
+      flex: 1;
+    }
+    
+    .search-button {
+      height: 56px;
+      white-space: nowrap;
+    }
+  }
+}
+
+.weather-card {
+  margin-bottom: 24px;
+  
+  mat-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    mat-card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+  }
+  
+  .weather-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin: 16px 0;
+    
+    img {
+      width: 80px;
+      height: 80px;
+    }
+    
+    h1 {
+      font-size: 3rem;
+      margin: 0;
+      font-weight: 500;
+    }
+  }
+  
+  .details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    
+    .detail-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      
+      mat-icon {
+        font-size: 20px;
+        width: 20px;
+        height: 20px;
+      }
+
+    }
+  }
+}
+
+.favorites-card {
+  mat-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 48px;
+    
+    .favorite-city {
+      cursor: pointer;
+      &:hover {
+        text-decoration: underline;
+        color: var(--mat-primary);
+      }
+    }
+  }
+}
+.weather-card {
+  mat-card-header {
+    mat-card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      
+      button {
+        margin-left: 8px;
+      }
+    }
+  }
+}
+/* Responsive */
+@media (max-width: 600px) {
+  .search-container {
+    flex-direction: column !important;
+    
+    .search-input, .search-button {
+      width: 100% !important;
+    }
+  }
+  
+  .details-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
